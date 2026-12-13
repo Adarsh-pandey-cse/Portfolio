@@ -10,21 +10,21 @@ import ProjectTimeline from '../components/projects/ProjectTimeline'
 import ProjectDetails from '../components/projects/ProjectDetails'
 import ProjectCTA from '../components/projects/ProjectCTA'
 import Footer from '../components/Footer'
+import { usePageMeta } from '../utils/seo'
 
 export default function HKOswalPage() {
-  useEffect(() => {
-    // Scroll to top upon mounting page
-    window.scrollTo(0, 0)
+  const data = hkOswalProjectData
 
-    // Set page title for SEO
-    const prevTitle = document.title
-    document.title = 'H.K. Oswal Heritage — Logo Redesign & Brand Architecture Case Study | Adarsh Pandey'
-    return () => {
-      document.title = prevTitle
-    }
+  useEffect(() => {
+    window.scrollTo(0, 0)
   }, [])
 
-  const data = hkOswalProjectData
+  usePageMeta({
+    title: 'H.K. Oswal Heritage — Logo Redesign & Brand Architecture Case Study | Adarsh Pandey',
+    description: data.description,
+    path: '/projects/hk-oswal',
+    imagePath: '/projects/hk-oswal/slide_tag_collection.png',
+  })
 
   return (
     <div className="min-h-screen bg-surface text-ink-black flex flex-col selection:bg-secondary-container selection:text-ink-black">

@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://pandeyadarsh.in/sitemap.xml
+Host: https://pandeyadarsh.in

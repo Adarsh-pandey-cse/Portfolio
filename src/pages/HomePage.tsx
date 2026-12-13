@@ -10,8 +10,17 @@ import Gallery from '../components/Gallery'
 import Testimonials from '../components/Testimonials'
 import Contact from '../components/Contact'
 import Footer from '../components/Footer'
+import { usePageMeta } from '../utils/seo'
 
 export default function HomePage() {
+  usePageMeta({
+    title: 'Adarsh Pandey — Creative Developer, UI/UX & Brand Designer',
+    description:
+      'Portfolio of Adarsh Pandey — B.Tech CSE student at AKTU, Full-Stack Web Developer, UI/UX Designer, Applied AI/ML Builder & Luxury Brand Designer. Connect via email or LinkedIn.',
+    path: '/',
+    imagePath: '/pic.png',
+  })
+
   return (
     <div className="min-h-screen bg-background text-on-surface flex flex-col selection:bg-secondary-container selection:text-ink-black">
       <Navigation />

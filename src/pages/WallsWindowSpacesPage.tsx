@@ -16,22 +16,21 @@ import WallsPamphletSection from '../components/projects/walls-window-spaces/Wal
 import WallsDigitalBrochure from '../components/projects/walls-window-spaces/WallsDigitalBrochure'
 import WallsColorTypography from '../components/projects/walls-window-spaces/WallsColorTypography'
 import WallsFinalShowcase from '../components/projects/walls-window-spaces/WallsFinalShowcase'
+import { usePageMeta } from '../utils/seo'
 
 export default function WallsWindowSpacesPage() {
   const data = wallsWindowSpacesProjectData
 
   useEffect(() => {
-    // Scroll to top on page mount
     window.scrollTo(0, 0)
-
-    // Set page title for SEO & agency prestige
-    const prevTitle = document.title
-    document.title =
-      'Walls & Window Spaces — Complete Brand Identity & 8-Page Brochure | Adarsh Pandey'
-    return () => {
-      document.title = prevTitle
-    }
   }, [])
+
+  usePageMeta({
+    title: 'Walls & Window Spaces — Complete Brand Identity & 8-Page Brochure | Adarsh Pandey',
+    description: data.description,
+    path: '/projects/walls-window-spaces',
+    imagePath: '/images/projects/walls-window-spaces/slides/slide_01_hero_branding.png',
+  })
 
   return (
     <div className="min-h-screen bg-surface text-ink-black flex flex-col selection:bg-[#C5A059] selection:text-black">

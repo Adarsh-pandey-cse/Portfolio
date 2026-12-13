@@ -10,21 +10,21 @@ import ProjectTimeline from '../components/projects/ProjectTimeline'
 import ProjectDetails from '../components/projects/ProjectDetails'
 import ProjectCTA from '../components/projects/ProjectCTA'
 import Footer from '../components/Footer'
+import { usePageMeta } from '../utils/seo'
 
 export default function ClosetSharePage() {
-  useEffect(() => {
-    // Scroll to top upon mounting page
-    window.scrollTo(0, 0)
+  const data = closetShareProjectData
 
-    // Set page title for SEO
-    const prevTitle = document.title
-    document.title = 'Closet Share — P2P Fashion Rental Marketplace Case Study | Adarsh Pandey'
-    return () => {
-      document.title = prevTitle
-    }
+  useEffect(() => {
+    window.scrollTo(0, 0)
   }, [])
 
-  const data = closetShareProjectData
+  usePageMeta({
+    title: 'Closet Share — P2P Fashion Rental Marketplace Case Study | Adarsh Pandey',
+    description: data.description,
+    path: '/projects/closet-share',
+    imagePath: '/projects/closet-share/showcase_2.png',
+  })
 
   return (
     <div className="min-h-screen bg-surface text-ink-black flex flex-col selection:bg-secondary-container selection:text-ink-black">

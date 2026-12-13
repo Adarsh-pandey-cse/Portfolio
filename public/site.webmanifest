@@ -1,0 +1,23 @@
+{
+  "name": "Adarsh Pandey Portfolio",
+  "short_name": "Adarsh Pandey",
+  "description": "Creative Developer, UI/UX Designer, Applied AI/ML Technologist & Brand Identity Designer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDF9F1",
+  "theme_color": "#6D24DE",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/pic.png",
+      "sizes": "1261x1247",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

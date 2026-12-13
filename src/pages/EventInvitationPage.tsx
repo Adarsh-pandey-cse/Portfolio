@@ -10,21 +10,21 @@ import ProjectTimeline from '../components/projects/ProjectTimeline'
 import ProjectDetails from '../components/projects/ProjectDetails'
 import ProjectCTA from '../components/projects/ProjectCTA'
 import Footer from '../components/Footer'
+import { usePageMeta } from '../utils/seo'
 
 export default function EventInvitationPage() {
-  useEffect(() => {
-    // Scroll to top upon mounting page
-    window.scrollTo(0, 0)
+  const data = eventInvitationProjectData
 
-    // Set page title for SEO
-    const prevTitle = document.title
-    document.title = 'Maha Shivratri Invitation Card — Sacred Event Print Architecture | Adarsh Pandey'
-    return () => {
-      document.title = prevTitle
-    }
+  useEffect(() => {
+    window.scrollTo(0, 0)
   }, [])
 
-  const data = eventInvitationProjectData
+  usePageMeta({
+    title: 'Maha Shivratri Invitation Card — Sacred Event Print Architecture | Adarsh Pandey',
+    description: data.description,
+    path: '/projects/event-invitation',
+    imagePath: '/projects/event-invitation/slide_01_event_mockup.png',
+  })
 
   return (
     <div className="min-h-screen bg-surface text-ink-black flex flex-col selection:bg-secondary-container selection:text-ink-black">

@@ -10,21 +10,21 @@ import ProjectTimeline from '../components/projects/ProjectTimeline'
 import ProjectDetails from '../components/projects/ProjectDetails'
 import ProjectCTA from '../components/projects/ProjectCTA'
 import Footer from '../components/Footer'
+import { usePageMeta } from '../utils/seo'
 
 export default function AttendXPage() {
-  useEffect(() => {
-    // Scroll to top upon mounting page
-    window.scrollTo(0, 0)
+  const data = attendxProjectData
 
-    // Set page title and meta for SEO
-    const prevTitle = document.title
-    document.title = 'AttendX Dashboard — Smart Attendance Analytics Case Study | Adarsh Pandey'
-    return () => {
-      document.title = prevTitle
-    }
+  useEffect(() => {
+    window.scrollTo(0, 0)
   }, [])
 
-  const data = attendxProjectData
+  usePageMeta({
+    title: 'AttendX Dashboard — Smart Attendance Analytics Case Study | Adarsh Pandey',
+    description: data.description,
+    path: '/projects/attendx',
+    imagePath: '/projects/attendx/dashboard_dark.png',
+  })
 
   return (
     <div className="min-h-screen bg-surface text-ink-black flex flex-col selection:bg-secondary-container selection:text-ink-black">
